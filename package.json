@@ -12,11 +12,10 @@
   "dependencies": {
     "@vee-validate/zod": "^4.12.6",
     "@vueuse/core": "^10.9.0",
-    "cheerio": "1.0.0-rc.12",
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.0",
+    "dompurify": "^3.4.8",
     "file-saver": "^2.0.5",
-    "iron-webcrypto": "^1.1.0",
     "jszip": "^3.10.1",
     "lucide-vue-next": "^0.364.0",
     "nuxt": "^3.11.2",
