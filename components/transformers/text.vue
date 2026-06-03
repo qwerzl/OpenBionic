@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { textVide } from 'text-vide'
 import { Textarea } from '~/components/ui/textarea'
+import { transformText } from '~/lib/transform'
 
 const props = defineProps<{
   config: Config
@@ -9,9 +9,8 @@ const props = defineProps<{
 const inputed = ref('')
 
 const transformed = computed(() => {
-  return textVide(inputed.value, {
+  return transformText(inputed.value, props.config, {
     ignoreHtmlTag: false,
-    fixationPoint: props.config.fixation[0],
     sep: [`<b style=\"color: hsl(var(--foreground) / ${props.config.opacityHighlighted[0]}%);\">`, '</b>'],
   })
 })
