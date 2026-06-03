@@ -19,18 +19,36 @@ const transformerMap = new Map<string, Function>([
 ])
 
 async function handleFileUpload() {
-  transforming.value = true
-  const fileType = file.value!.files[0].type
-  if (transformerMap.has(fileType)) {
-    await transformerMap.get(fileType)!(file.value!.files, props.config)
-  }
-  else {
+  if (!file.value?.files?.[0]) {
     toast({
-      description: 'Unsupported file type',
+      description: 'No file selected',
+      variant: 'destructive',
+    })
+    return
+  }
+
+  transforming.value = true
+  try {
+    const fileType = file.value.files[0].type
+    if (transformerMap.has(fileType)) {
+      await transformerMap.get(fileType)!(file.value.files, props.config)
+    }
+    else {
+      toast({
+        description: 'Unsupported file type',
+        variant: 'destructive',
+      })
+    }
+  }
+  catch (error) {
+    toast({
+      description: error instanceof Error ? error.message : 'An unexpected error occurred while processing the file',
       variant: 'destructive',
     })
   }
-  transforming.value = false
+  finally {
+    transforming.value = false
+  }
 }
 </script>
 

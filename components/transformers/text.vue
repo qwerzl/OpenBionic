@@ -9,11 +9,16 @@ const props = defineProps<{
 const inputed = ref('')
 
 const transformed = computed(() => {
-  return textVide(inputed.value, {
-    ignoreHtmlTag: false,
-    fixationPoint: props.config.fixation[0],
-    sep: [`<b style=\"color: hsl(var(--foreground) / ${props.config.opacityHighlighted[0]}%);\">`, '</b>'],
-  })
+  try {
+    return textVide(inputed.value, {
+      ignoreHtmlTag: false,
+      fixationPoint: props.config.fixation[0],
+      sep: [`<b style="color: hsl(var(--foreground) / ${props.config.opacityHighlighted[0]}%);">`, '</b>'],
+    })
+  }
+  catch {
+    return '<span style="color: red;">Error processing text</span>'
+  }
 })
 </script>
 
