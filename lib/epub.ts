@@ -1,7 +1,7 @@
 import Jszip from 'jszip'
-import { textVide } from 'text-vide'
 import { dirname } from 'pathe'
 import { saveAs } from 'file-saver'
+import { transformText } from '~/lib/transform'
 
 const new_zip = new Jszip()
 
@@ -21,7 +21,7 @@ export default async function epub(f: FileList, config: Config) {
     const path = `${dirname(contentPath)}/${item.getAttribute('href')!}`
     if (path.endsWith('.html') || path.endsWith('.xhtml')) {
       const html = await zip.file(path)!.async('string')
-      const processedHtml = textVide(html, { fixationPoint: config.fixation[0] })
+      const processedHtml = transformText(html, config)
       zip.file(path, processedHtml)
     }
   }
