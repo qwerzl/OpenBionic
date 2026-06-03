@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import DOMPurify from 'dompurify'
 import { textVide } from 'text-vide'
 import { Textarea } from '~/components/ui/textarea'
 
@@ -9,11 +10,11 @@ const props = defineProps<{
 const inputed = ref('')
 
 const transformed = computed(() => {
-  return textVide(inputed.value, {
-    ignoreHtmlTag: false,
+  const raw = textVide(inputed.value, {
     fixationPoint: props.config.fixation[0],
-    sep: [`<b style=\"color: hsl(var(--foreground) / ${props.config.opacityHighlighted[0]}%);\">`, '</b>'],
+    sep: [`<b style="color: hsl(var(--foreground) / ${props.config.opacityHighlighted[0]}%);">`, '</b>'],
   })
+  return DOMPurify.sanitize(raw, { ALLOWED_TAGS: ['b'], ALLOWED_ATTR: ['style'] })
 })
 </script>
 
